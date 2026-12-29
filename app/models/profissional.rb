@@ -1,5 +1,6 @@
 class Profissional < ApplicationRecord
   belongs_to :unidade
+  has_many :agendamentos, dependent: :restrict_with_error
 
   normalizes :registro, with: ->(registro) { registro.squish.upcase }
 

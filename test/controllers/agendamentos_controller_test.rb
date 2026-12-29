@@ -21,7 +21,7 @@ class AgendamentosControllerTest < ActionDispatch::IntegrationTest
 
   test "should create agendamento" do
     assert_difference("Agendamento.count") do
-      post agendamentos_url, params: { agendamento: { data_hora: @agendamento.data_hora + 1.day, especialidade: @agendamento.especialidade, paciente_id: @agendamento.paciente_id, status: @agendamento.status, unidade_id: @agendamento.unidade_id } }
+      post agendamentos_url, params: { agendamento: { data_hora: @agendamento.data_hora + 1.day, duracao_minutos: 30, paciente_id: @agendamento.paciente_id, profissional_id: @agendamento.profissional_id } }
     end
 
     assert_redirected_to agendamento_url(Agendamento.last)
@@ -38,7 +38,7 @@ class AgendamentosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update agendamento" do
-    patch agendamento_url(@agendamento), params: { agendamento: { data_hora: @agendamento.data_hora, especialidade: @agendamento.especialidade, paciente_id: @agendamento.paciente_id, status: @agendamento.status, unidade_id: @agendamento.unidade_id } }
+    patch agendamento_url(@agendamento), params: { agendamento: { data_hora: @agendamento.data_hora, duracao_minutos: 30, paciente_id: @agendamento.paciente_id, profissional_id: @agendamento.profissional_id } }
     assert_redirected_to agendamento_url(@agendamento)
   end
 
@@ -49,5 +49,12 @@ class AgendamentosControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to agendamentos_url
+  end
+
+  test "mostra o conflito de horário" do
+    post agendamentos_url, params: { agendamento: { data_hora: @agendamento.data_hora + 10.minutes, paciente_id: pacientes(:two).id, profissional_id: @agendamento.profissional_id } }
+
+    assert_response :unprocessable_content
+    assert_select "li", /profissional já tem agendamento nesse horário/
   end
 end

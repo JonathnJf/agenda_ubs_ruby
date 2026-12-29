@@ -20,5 +20,7 @@ pt-BR:
         unidade: Unidade
       agendamento:
         data_hora: Data e hora
+        duracao_minutos: Duração (minutos)
         paciente: Paciente
+        profissional: Profissional
         unidade: Unidade

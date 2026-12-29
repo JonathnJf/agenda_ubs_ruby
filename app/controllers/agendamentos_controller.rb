@@ -4,7 +4,7 @@ class AgendamentosController < ApplicationController
 
   # GET /agendamentos or /agendamentos.json
   def index
-    @agendamentos = Agendamento.includes(:paciente, :unidade)
+    @agendamentos = Agendamento.includes(:paciente, :profissional, :unidade)
   end
 
   # GET /agendamentos/1 or /agendamentos/1.json
@@ -66,6 +66,6 @@ class AgendamentosController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def agendamento_params
-      params.expect(agendamento: [ :paciente_id, :unidade_id, :data_hora, :especialidade, :status ])
+      params.expect(agendamento: [ :paciente_id, :profissional_id, :data_hora, :duracao_minutos, :status ])
     end
 end

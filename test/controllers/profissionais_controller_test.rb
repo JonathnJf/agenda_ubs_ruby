@@ -48,4 +48,13 @@ class ProfissionaisControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to profissionais_url
   end
+
+  test "should not destroy profissional with agendamentos" do
+    assert_no_difference("Profissional.count") do
+      delete profissional_url(@profissional)
+    end
+
+    assert_redirected_to profissional_url(@profissional)
+    assert flash[:alert].present?
+  end
 end

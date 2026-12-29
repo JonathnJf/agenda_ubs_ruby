@@ -29,4 +29,9 @@ class ProfissionalTest < ActiveSupport::TestCase
 
     assert_raises(ActiveRecord::RecordNotUnique) { @profissional.save!(validate: false) }
   end
+
+  test "não é excluído se tiver agendamentos" do
+    assert_no_difference("Profissional.count") { profissionais(:one).destroy }
+    assert profissionais(:one).errors.any?
+  end
 end

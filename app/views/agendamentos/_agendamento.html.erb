@@ -5,13 +5,18 @@
   </div>
 
   <div>
+    <strong>Profissional:</strong>
+    <%= agendamento.profissional.nome %>
+  </div>
+
+  <div>
     <strong>Unidade:</strong>
     <%= agendamento.unidade.nome %>
   </div>
 
   <div>
     <strong>Data e hora:</strong>
-    <%= l agendamento.data_hora, format: "%d/%m/%Y às %H:%M" %>
+    <%= l agendamento.data_hora, format: "%d/%m/%Y às %H:%M" %> (<%= agendamento.duracao_minutos %> min)
   </div>
 
   <div>
