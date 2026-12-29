@@ -1,6 +1,6 @@
 # Agenda UBS
 
-[![CI](https://github.com/JonathnJf/agenda_ubs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JonathnJf/agenda_ubs/actions/workflows/ci.yml)
+[![CI](https://github.com/JonathnJf/agenda_ubs_ruby/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JonathnJf/agenda_ubs_ruby/actions/workflows/ci.yml)
 
 **Explorando Ruby on Rails** com um problema real: organizar os agendamentos de uma Unidade Básica de Saúde (UBS).
 
@@ -33,8 +33,8 @@
 Você precisa do Ruby 3.4.13 (veja `.ruby-version`) e do Bundler.
 
 ```bash
-git clone https://github.com/JonathnJf/agenda_ubs.git
-cd agenda_ubs
+git clone https://github.com/JonathnJf/agenda_ubs_ruby.git
+cd agenda_ubs_ruby
 bin/setup --skip-server
 bin/rails db:seed
 bin/dev
