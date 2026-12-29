@@ -2,7 +2,7 @@ require "test_helper"
 
 class UnidadesControllerTest < ActionDispatch::IntegrationTest
   setup do
-    sign_in_as users(:one)
+    sign_in_as users(:administracao)
     @unidade = unidades(:one)
   end
 

@@ -1,4 +1,5 @@
 class UnidadesController < ApplicationController
+  exige_administracao except: %i[ index show ]
   before_action :set_unidade, only: %i[ show edit update destroy ]
 
   # GET /unidades or /unidades.json

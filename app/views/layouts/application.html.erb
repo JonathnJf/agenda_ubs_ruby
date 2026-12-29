@@ -26,7 +26,7 @@
   <body>
     <% if authenticated? %>
       <header>
-        <%= Current.user.email_address %>
+        <%= Current.user.email_address %> (<%= t("perfis.#{Current.user.perfil}") %>)
         <%= button_to "Sair", session_path, method: :delete %>
       </header>
     <% end %>

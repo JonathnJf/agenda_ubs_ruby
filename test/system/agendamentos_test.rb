@@ -3,7 +3,7 @@ require "application_system_test_case"
 class AgendamentosTest < ApplicationSystemTestCase
   setup do
     visit root_url
-    fill_in "E-mail", with: users(:one).email_address
+    fill_in "E-mail", with: users(:recepcao).email_address
     fill_in "Senha", with: "password"
     click_on "Entrar"
     assert_button "Sair"

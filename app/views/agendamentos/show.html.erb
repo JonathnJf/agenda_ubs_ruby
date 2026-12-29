@@ -7,5 +7,7 @@
   <%= link_to "Editar agendamento", edit_agendamento_path(@agendamento) %> |
   <%= link_to "Voltar para agendamentos", agendamentos_path %>
 
-  <%= button_to "Excluir agendamento", @agendamento, method: :delete %>
+  <% if administracao? %>
+    <%= button_to "Excluir agendamento", @agendamento, method: :delete %>
+  <% end %>
 </div>

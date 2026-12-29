@@ -13,4 +13,4 @@
   <% end %>
 </div>
 
-<%= link_to "Nova unidade", new_unidade_path %>
+<%= link_to "Nova unidade", new_unidade_path if administracao? %>

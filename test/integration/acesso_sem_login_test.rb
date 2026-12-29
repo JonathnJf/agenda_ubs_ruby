@@ -22,7 +22,7 @@ class AcessoSemLoginTest < ActionDispatch::IntegrationTest
 
   test "depois do login volta para a página pedida" do
     get pacientes_url
-    post session_path, params: { email_address: users(:one).email_address, password: "password" }
+    post session_path, params: { email_address: users(:recepcao).email_address, password: "password" }
 
     assert_redirected_to pacientes_url
   end

@@ -1,4 +1,7 @@
 pt-BR:
+  perfis:
+    recepcao: Recepção
+    administracao: Administração
   activerecord:
     models:
       unidade: Unidade

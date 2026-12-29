@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_012812) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
   create_table "agendamentos", force: :cascade do |t|
     t.integer "paciente_id", null: false
     t.integer "unidade_id", null: false
@@ -60,6 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_012812) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "perfil", default: "recepcao", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

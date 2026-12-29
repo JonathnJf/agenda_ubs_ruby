@@ -7,5 +7,7 @@
   <%= link_to "Editar paciente", edit_paciente_path(@paciente) %> |
   <%= link_to "Voltar para pacientes", pacientes_path %>
 
-  <%= button_to "Excluir paciente", @paciente, method: :delete %>
+  <% if administracao? %>
+    <%= button_to "Excluir paciente", @paciente, method: :delete %>
+  <% end %>
 </div>
