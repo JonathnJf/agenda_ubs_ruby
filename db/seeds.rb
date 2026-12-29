@@ -44,3 +44,12 @@ proximo_dia = Date.current.next_weekday
                                   data_hora: Time.zone.parse("#{dia} #{hora}"))
   end
 end
+
+# Usuários de demonstração, um por perfil. A senha é pública, então nunca são criados em produção.
+unless Rails.env.production?
+  %w[ recepcao administracao ].each do |perfil|
+    User.find_or_create_by!(email_address: "#{perfil}@demo.example") do |user|
+      user.assign_attributes(perfil: perfil, password: "demonstracao")
+    end
+  end
+end
