@@ -12,6 +12,7 @@ class Agendamento < ApplicationRecord
 
   validates :data_hora, :especialidade, presence: true
   validates :duracao_minutos, numericality: { only_integer: true, in: DURACAO_EM_MINUTOS }
+  validate :encerrado_nao_muda, on: :update
   # O save valida dentro da transação, que no SQLite já começa com a trava de escrita (BEGIN IMMEDIATE).
   # Por isso duas requisições simultâneas não passam juntas por esta verificação.
   validate :horario_livre, if: :ocupa_novo_horario?
@@ -20,12 +21,58 @@ class Agendamento < ApplicationRecord
     data_hora + duracao_minutos.minutes
   end
 
+  def iniciado?
+    data_hora <= Time.current
+  end
+
+  def cancelar
+    mudar_status("cancelado") { "Só é possível cancelar um agendamento em aberto." unless agendado? }
+  end
+
+  def realizar
+    mudar_status("realizado") { impedimento_para_encerrar }
+  end
+
+  def registrar_falta
+    mudar_status("faltou") { impedimento_para_encerrar }
+  end
+
+  def reabrir
+    mudar_status("agendado") { "O agendamento já está em aberto." if agendado? }
+  end
+
   private
+    # O bloco devolve o motivo que impede a mudança, ou nil. Roda com o registro recarregado e travado.
+    def mudar_status(novo_status)
+      with_lock do
+        if (impedimento = yield)
+          errors.add(:base, impedimento)
+          false
+        else
+          update(status: novo_status)
+        end
+      end
+    end
+
+    def impedimento_para_encerrar
+      if !agendado?
+        "O agendamento já foi encerrado."
+      elsif !iniciado?
+        "O horário do agendamento ainda não chegou."
+      end
+    end
+
     def copiar_dados_do_profissional
       return unless profissional
 
       self.unidade = profissional.unidade
       self.especialidade = profissional.especialidade
+    end
+
+    def encerrado_nao_muda
+      return if status_in_database == "agendado" || (changed - %w[ status updated_at ]).empty?
+
+      errors.add(:base, "Um agendamento encerrado não pode ser alterado.")
     end
 
     def ocupa_novo_horario?

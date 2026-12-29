@@ -65,6 +65,14 @@ class PermissoesDaRecepcaoTest < ActionDispatch::IntegrationTest
     assert_acesso_negado
   end
 
+  test "não reabre agendamentos" do
+    agendamentos(:one).cancelar
+
+    patch reabrir_agendamento_path(agendamentos(:one))
+    assert_acesso_negado
+    assert agendamentos(:one).reload.cancelado?
+  end
+
   test "recebe 403 no JSON" do
     delete agendamento_path(agendamentos(:one), format: :json)
     assert_response :forbidden

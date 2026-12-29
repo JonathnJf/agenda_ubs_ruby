@@ -4,7 +4,16 @@
 <%= render @agendamento %>
 
 <div>
-  <%= link_to "Editar agendamento", edit_agendamento_path(@agendamento) %> |
+  <% if @agendamento.agendado? %>
+    <% if @agendamento.iniciado? %>
+      <%= button_to "Marcar como realizado", realizar_agendamento_path(@agendamento), method: :patch %>
+      <%= button_to "Registrar falta", registrar_falta_agendamento_path(@agendamento), method: :patch %>
+    <% end %>
+    <%= button_to "Cancelar agendamento", cancelar_agendamento_path(@agendamento), method: :patch %>
+    <%= link_to "Editar agendamento", edit_agendamento_path(@agendamento) %> |
+  <% elsif administracao? %>
+    <%= button_to "Reabrir agendamento", reabrir_agendamento_path(@agendamento), method: :patch %>
+  <% end %>
   <%= link_to "Voltar para agendamentos", agendamentos_path %>
 
   <% if administracao? %>

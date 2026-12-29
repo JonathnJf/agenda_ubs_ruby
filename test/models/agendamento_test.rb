@@ -165,4 +165,54 @@ class AgendamentoTest < ActiveSupport::TestCase
 
     assert_raises(ActiveRecord::RecordNotUnique) { @agendamento.save!(validate: false) }
   end
+
+  test "cancela somente um agendamento em aberto" do
+    assert @existente.cancelar
+    assert @existente.reload.cancelado?
+
+    assert_not @existente.cancelar
+    assert_equal [ "Só é possível cancelar um agendamento em aberto." ], @existente.errors[:base]
+  end
+
+  test "realizado e falta só valem depois do horário marcado" do
+    { realizar: "realizado", registrar_falta: "faltou" }.each do |acao, status|
+      @existente.update!(status: "agendado")
+
+      travel_to @existente.data_hora - 1.minute do
+        assert_not @existente.public_send(acao)
+        assert_equal [ "O horário do agendamento ainda não chegou." ], @existente.errors[:base]
+        assert @existente.reload.agendado?
+      end
+
+      travel_to @existente.data_hora do
+        assert @existente.public_send(acao)
+        assert_equal status, @existente.reload.status
+        assert_not @existente.public_send(acao)
+      end
+    end
+  end
+
+  test "reabre um agendamento encerrado" do
+    assert_not @existente.reabrir
+
+    @existente.cancelar
+    assert @existente.reabrir
+    assert @existente.reload.agendado?
+  end
+
+  test "não reabre se o horário foi ocupado" do
+    @existente.cancelar
+    @agendamento.update!(data_hora: @existente.data_hora + 10.minutes)
+
+    assert_not @existente.reabrir
+    assert_includes @existente.errors[:data_hora], "profissional já tem agendamento nesse horário"
+    assert @existente.reload.cancelado?
+  end
+
+  test "não altera um agendamento encerrado" do
+    @existente.cancelar
+
+    assert_not @existente.update(duracao_minutos: 60)
+    assert_equal [ "Um agendamento encerrado não pode ser alterado." ], @existente.errors[:base]
+  end
 end

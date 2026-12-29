@@ -1,6 +1,13 @@
 Rails.application.routes.draw do
   resource :session, only: %i[ new create destroy ]
-  resources :agendamentos
+  resources :agendamentos do
+    member do
+      patch :cancelar
+      patch :realizar
+      patch :registrar_falta
+      patch :reabrir
+    end
+  end
   resources :pacientes
   resources :profissionais
   resources :unidades

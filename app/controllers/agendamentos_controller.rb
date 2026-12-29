@@ -1,6 +1,6 @@
 class AgendamentosController < ApplicationController
-  exige_administracao only: :destroy
-  before_action :set_agendamento, only: %i[ show edit update destroy ]
+  exige_administracao only: %i[ destroy reabrir ]
+  before_action :set_agendamento, except: %i[ index new create ]
 
   # GET /agendamentos or /agendamentos.json
   def index
@@ -18,6 +18,9 @@ class AgendamentosController < ApplicationController
 
   # GET /agendamentos/1/edit
   def edit
+    return if @agendamento.agendado?
+
+    redirect_to @agendamento, alert: "Um agendamento encerrado não pode ser alterado."
   end
 
   # POST /agendamentos or /agendamentos.json
@@ -58,7 +61,39 @@ class AgendamentosController < ApplicationController
     end
   end
 
+  # PATCH /agendamentos/1/cancelar
+  def cancelar
+    responder_mudanca @agendamento.cancelar, "Agendamento cancelado."
+  end
+
+  # PATCH /agendamentos/1/realizar
+  def realizar
+    responder_mudanca @agendamento.realizar, "Atendimento registrado como realizado."
+  end
+
+  # PATCH /agendamentos/1/registrar_falta
+  def registrar_falta
+    responder_mudanca @agendamento.registrar_falta, "Falta registrada."
+  end
+
+  # PATCH /agendamentos/1/reabrir
+  def reabrir
+    responder_mudanca @agendamento.reabrir, "Agendamento reaberto."
+  end
+
   private
+    def responder_mudanca(mudou, aviso)
+      respond_to do |format|
+        if mudou
+          format.html { redirect_to @agendamento, notice: aviso, status: :see_other }
+          format.json { render :show, status: :ok, location: @agendamento }
+        else
+          format.html { redirect_to @agendamento, alert: @agendamento.errors.full_messages.to_sentence, status: :see_other }
+          format.json { render json: @agendamento.errors, status: :unprocessable_content }
+        end
+      end
+    end
+
     # Use callbacks to share common setup or constraints between actions.
     def set_agendamento
       @agendamento = Agendamento.find(params.expect(:id))
@@ -66,6 +101,6 @@ class AgendamentosController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def agendamento_params
-      params.expect(agendamento: [ :paciente_id, :profissional_id, :data_hora, :duracao_minutos, :status ])
+      params.expect(agendamento: [ :paciente_id, :profissional_id, :data_hora, :duracao_minutos ])
     end
 end

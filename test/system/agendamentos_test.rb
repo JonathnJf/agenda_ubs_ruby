@@ -21,6 +21,9 @@ class AgendamentosTest < ApplicationSystemTestCase
     assert_text "Agendamento criado com sucesso."
     assert_text "15/01/2027 às 09:30"
     assert_text "Clínica geral"
+
+    click_on "Cancelar agendamento"
+    assert_text "Agendamento cancelado."
   end
 
   test "mostra os erros ao salvar sem preencher" do
