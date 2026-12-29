@@ -1,24 +1,77 @@
-# README
+# Agenda UBS
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+[![CI](https://github.com/JonathnJf/agenda_ubs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JonathnJf/agenda_ubs/actions/workflows/ci.yml)
 
-Things you may want to cover:
+**Explorando Ruby on Rails** com um problema real: organizar os agendamentos de uma Unidade Básica de Saúde (UBS).
 
-* Ruby version
+É um projeto de estudo e portfólio, em desenvolvimento. O objetivo é praticar a linguagem Ruby e o framework Rails, indo além do CRUD: integridade dos dados, testes, segurança e regras de negócio. Todos os dados de demonstração são fictícios.
 
-* System dependencies
+## O que já funciona
 
-* Configuration
+- Cadastro de unidades, pacientes e agendamentos.
+- Validação de CNS (15 dígitos) e CNES (7 dígitos), sem repetição.
+- Bloqueio de dois agendamentos ativos do mesmo paciente no mesmo horário. Um horário cancelado pode ser remarcado.
+- Login obrigatório e dois perfis de acesso:
 
-* Database creation
+| Ação | Recepção | Administração |
+|---|:---:|:---:|
+| Consultar tudo | ✅ | ✅ |
+| Criar e editar pacientes e agendamentos | ✅ | ✅ |
+| Criar e editar unidades | ❌ | ✅ |
+| Excluir registros | ❌ | ✅ |
 
-* Database initialization
+## Tecnologias
 
-* How to run the test suite
+- Ruby 3.4 e Rails 8.1
+- SQLite
+- Hotwire (Turbo) e ERB
+- Minitest, Capybara e Selenium
+- GitHub Actions, RuboCop, Brakeman e bundler-audit
 
-* Services (job queues, cache servers, search engines, etc.)
+## Como rodar
 
-* Deployment instructions
+Você precisa do Ruby 3.4.13 (veja `.ruby-version`) e do Bundler.
 
-* ...
+```bash
+git clone https://github.com/JonathnJf/agenda_ubs.git
+cd agenda_ubs
+bin/setup --skip-server
+bin/rails db:seed
+bin/dev
+```
+
+Abra http://localhost:3000 e entre com um dos usuários de demonstração. A senha dos dois é `demonstracao`, e eles nunca são criados em produção.
+
+| Perfil | E-mail |
+|---|---|
+| Recepção | `recepcao@demo.example` |
+| Administração | `administracao@demo.example` |
+
+Ainda não há menu: use os endereços `/agendamentos`, `/pacientes` e `/unidades`.
+
+## Testes
+
+```bash
+bin/rails test          # models, controllers e integração
+bin/rails test:system   # telas, com o Google Chrome instalado
+bin/ci                  # estilo, segurança e testes, sem os de tela
+```
+
+## Decisões técnicas
+
+- **Regras também no banco.** Índices únicos e campos obrigatórios protegem os dados mesmo quando duas requisições chegam juntas, caso em que só a validação do model não basta.
+- **Índice único parcial nos agendamentos.** Ele ignora os cancelados, o que permite remarcar o horário sem apagar o histórico.
+- **Sessão no banco, sem JWT.** Ao sair, o acesso é revogado na hora.
+- **Permissão verificada no servidor.** Esconder botões é só conveniência. Um usuário novo começa com o perfil de menor acesso.
+- **Dados pessoais fora dos logs.** Nome, CNS, telefone e data de nascimento aparecem como `[FILTERED]`.
+
+## Próximos passos
+
+- [x] Integridade dos dados e testes
+- [x] Login, perfis e proteção de dados pessoais
+- [ ] Profissionais, conflito de horário e status como ações
+- [ ] API v1 com token
+- [ ] Agenda do dia, com filtros e paginação
+- [ ] Publicação
+
+**Limitações atuais:** a sessão não expira por inatividade, não há tamanho mínimo de senha nem registro de quem acessou cada paciente.
