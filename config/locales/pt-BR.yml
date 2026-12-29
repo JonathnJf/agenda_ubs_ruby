@@ -6,6 +6,7 @@ pt-BR:
     models:
       unidade: Unidade
       paciente: Paciente
+      profissional: Profissional
       agendamento: Agendamento
     attributes:
       unidade:
@@ -14,7 +15,12 @@ pt-BR:
         cns: CNS
         data_nascimento: Data de nascimento
         unidade: Unidade
+      profissional:
+        registro: Registro profissional
+        unidade: Unidade
       agendamento:
         data_hora: Data e hora
+        duracao_minutos: Duração (minutos)
         paciente: Paciente
+        profissional: Profissional
         unidade: Unidade

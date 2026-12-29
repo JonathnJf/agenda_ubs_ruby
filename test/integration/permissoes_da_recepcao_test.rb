@@ -7,9 +7,10 @@ class PermissoesDaRecepcaoTest < ActionDispatch::IntegrationTest
   test "não exclui registros" do
     paciente = Paciente.create!(nome: "Sem agenda", cns: "100000000000004", data_nascimento: "2000-01-01", unidade: unidades(:one))
     unidade = Unidade.create!(nome: "UBS Vazia", cnes: "2222222")
+    profissional = Profissional.create!(nome: "Sem agenda", registro: "CRO-SP 000009", especialidade: "Odontologia", unidade: unidades(:one))
 
-    assert_no_difference([ "Agendamento.count", "Paciente.count", "Unidade.count" ]) do
-      [ agendamento_path(agendamentos(:one)), paciente_path(paciente), unidade_path(unidade) ].each do |caminho|
+    assert_no_difference([ "Agendamento.count", "Paciente.count", "Profissional.count", "Unidade.count" ]) do
+      [ agendamento_path(agendamentos(:one)), paciente_path(paciente), profissional_path(profissional), unidade_path(unidade) ].each do |caminho|
         delete caminho
         assert_acesso_negado
       end
@@ -40,14 +41,46 @@ class PermissoesDaRecepcaoTest < ActionDispatch::IntegrationTest
     assert_acesso_negado
   end
 
+  test "consulta profissionais, mas não cria nem altera" do
+    profissional = profissionais(:one)
+
+    [ profissionais_path, profissional_path(profissional) ].each do |caminho|
+      get caminho
+      assert_response :success
+    end
+
+    [ new_profissional_path, edit_profissional_path(profissional) ].each do |caminho|
+      get caminho
+      assert_acesso_negado
+    end
+
+    assert_no_difference("Profissional.count") do
+      post profissionais_path, params: { profissional: { nome: "Novo", registro: "CRO-SP 000009", especialidade: "Odontologia", unidade_id: unidades(:one).id } }
+    end
+    assert_acesso_negado
+
+    assert_no_changes -> { profissional.reload.nome } do
+      patch profissional_path(profissional), params: { profissional: { nome: "Outro nome" } }
+    end
+    assert_acesso_negado
+  end
+
+  test "não reabre agendamentos" do
+    agendamentos(:one).cancelar
+
+    patch reabrir_agendamento_path(agendamentos(:one))
+    assert_acesso_negado
+    assert agendamentos(:one).reload.cancelado?
+  end
+
   test "recebe 403 no JSON" do
     delete agendamento_path(agendamentos(:one), format: :json)
     assert_response :forbidden
   end
 
   test "não vê os botões da administração" do
-    caminhos = [ agendamento_path(agendamentos(:one)), paciente_path(pacientes(:one)), unidade_path(unidades(:one)), unidades_path ]
-    restritos = /Excluir|Editar unidade|Nova unidade/
+    caminhos = [ agendamento_path(agendamentos(:one)), paciente_path(pacientes(:one)), profissional_path(profissionais(:one)), profissionais_path, unidade_path(unidades(:one)), unidades_path ]
+    restritos = /Excluir|Editar (unidade|profissional)|Nova unidade|Novo profissional/
 
     caminhos.each do |caminho|
       get caminho

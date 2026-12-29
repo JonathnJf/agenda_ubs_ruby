@@ -14,14 +14,16 @@ class AgendamentosTest < ApplicationSystemTestCase
 
     click_on "Novo agendamento"
     select "Paciente Um", from: "Paciente"
-    select "UBS Centro", from: "Unidade"
+    select "Profissional Um – Clínica geral (UBS Centro)", from: "Profissional"
     fill_in "Data e hora", with: Time.zone.local(2027, 1, 15, 9, 30)
-    fill_in "Especialidade", with: "Odontologia"
     click_on "Criar Agendamento"
 
     assert_text "Agendamento criado com sucesso."
     assert_text "15/01/2027 às 09:30"
-    assert_text "Odontologia"
+    assert_text "Clínica geral"
+
+    click_on "Cancelar agendamento"
+    assert_text "Agendamento cancelado."
   end
 
   test "mostra os erros ao salvar sem preencher" do

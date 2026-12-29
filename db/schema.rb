@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_150100) do
   create_table "agendamentos", force: :cascade do |t|
     t.integer "paciente_id", null: false
     t.integer "unidade_id", null: false
@@ -19,9 +19,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
     t.string "status", default: "agendado", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "profissional_id", null: false
+    t.integer "duracao_minutos", default: 30, null: false
     t.index ["paciente_id", "data_hora"], name: "index_agendamentos_ativos_on_paciente_e_data_hora", unique: true, where: "status <> 'cancelado'"
     t.index ["paciente_id"], name: "index_agendamentos_on_paciente_id"
+    t.index ["profissional_id", "data_hora"], name: "index_agendamentos_ativos_on_profissional_e_data_hora", unique: true, where: "status <> 'cancelado'"
+    t.index ["profissional_id"], name: "index_agendamentos_on_profissional_id"
     t.index ["unidade_id"], name: "index_agendamentos_on_unidade_id"
+    t.check_constraint "duracao_minutos BETWEEN 5 AND 240", name: "agendamentos_duracao_minutos"
   end
 
   create_table "pacientes", force: :cascade do |t|
@@ -34,6 +39,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
     t.datetime "updated_at", null: false
     t.index ["cns"], name: "index_pacientes_on_cns", unique: true
     t.index ["unidade_id"], name: "index_pacientes_on_unidade_id"
+  end
+
+  create_table "profissionais", force: :cascade do |t|
+    t.string "nome", null: false
+    t.string "registro", null: false
+    t.string "especialidade", null: false
+    t.integer "unidade_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["registro"], name: "index_profissionais_on_registro", unique: true
+    t.index ["unidade_id"], name: "index_profissionais_on_unidade_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -65,7 +81,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
   end
 
   add_foreign_key "agendamentos", "pacientes"
+  add_foreign_key "agendamentos", "profissionais"
   add_foreign_key "agendamentos", "unidades"
   add_foreign_key "pacientes", "unidades"
+  add_foreign_key "profissionais", "unidades"
   add_foreign_key "sessions", "users"
 end

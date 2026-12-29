@@ -2,7 +2,7 @@ require "test_helper"
 
 class AcessoSemLoginTest < ActionDispatch::IntegrationTest
   test "páginas do sistema levam para o login" do
-    [ root_path, agendamentos_path, pacientes_path, unidades_path, paciente_path(pacientes(:one)) ].each do |caminho|
+    [ root_path, agendamentos_path, pacientes_path, profissionais_path, unidades_path, paciente_path(pacientes(:one)) ].each do |caminho|
       get caminho
       assert_redirected_to new_session_path, "#{caminho} deveria exigir login"
     end

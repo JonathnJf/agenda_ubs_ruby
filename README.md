@@ -8,16 +8,19 @@
 
 ## O que já funciona
 
-- Cadastro de unidades, pacientes e agendamentos.
+- Cadastro de unidades, profissionais, pacientes e agendamentos.
 - Validação de CNS (15 dígitos) e CNES (7 dígitos), sem repetição.
-- Bloqueio de dois agendamentos ativos do mesmo paciente no mesmo horário. Um horário cancelado pode ser remarcado.
+- Bloqueio de agendamentos sobrepostos do mesmo paciente ou do mesmo profissional, considerando a duração. Um horário cancelado pode ser remarcado.
+- Status mudado por ações: cancelar, marcar como realizado, registrar falta e reabrir. Realizado e falta só depois do horário marcado, e um agendamento encerrado não pode ser editado.
 - Login obrigatório e dois perfis de acesso:
 
 | Ação | Recepção | Administração |
 |---|:---:|:---:|
 | Consultar tudo | ✅ | ✅ |
 | Criar e editar pacientes e agendamentos | ✅ | ✅ |
-| Criar e editar unidades | ❌ | ✅ |
+| Cancelar, marcar como realizado e registrar falta | ✅ | ✅ |
+| Reabrir agendamentos encerrados | ❌ | ✅ |
+| Criar e editar unidades e profissionais | ❌ | ✅ |
 | Excluir registros | ❌ | ✅ |
 
 ## Tecnologias
@@ -47,7 +50,7 @@ Abra http://localhost:3000 e entre com um dos usuários de demonstração. A sen
 | Recepção | `recepcao@demo.example` |
 | Administração | `administracao@demo.example` |
 
-Ainda não há menu: use os endereços `/agendamentos`, `/pacientes` e `/unidades`.
+Ainda não há menu: use os endereços `/agendamentos`, `/pacientes`, `/profissionais` e `/unidades`.
 
 ## Testes
 
@@ -60,7 +63,9 @@ bin/ci                  # estilo, segurança e testes, sem os de tela
 ## Decisões técnicas
 
 - **Regras também no banco.** Índices únicos e campos obrigatórios protegem os dados mesmo quando duas requisições chegam juntas, caso em que só a validação do model não basta.
-- **Índice único parcial nos agendamentos.** Ele ignora os cancelados, o que permite remarcar o horário sem apagar o histórico.
+- **Índices únicos parciais nos agendamentos.** Eles ignoram os cancelados, o que permite remarcar o horário sem apagar o histórico.
+- **Sobreposição verificada dentro da transação.** Um índice único só pega horários iguais. Para horários que se cruzam, a validação roda com a trava de escrita do SQLite (`BEGIN IMMEDIATE`). Em outro banco, seria preciso outra proteção, como uma *exclusion constraint* no PostgreSQL.
+- **Unidade e especialidade copiadas do profissional.** O histórico não muda se ele trocar de unidade.
 - **Sessão no banco, sem JWT.** Ao sair, o acesso é revogado na hora.
 - **Permissão verificada no servidor.** Esconder botões é só conveniência. Um usuário novo começa com o perfil de menor acesso.
 - **Dados pessoais fora dos logs.** Nome, CNS, telefone e data de nascimento aparecem como `[FILTERED]`.
@@ -69,7 +74,7 @@ bin/ci                  # estilo, segurança e testes, sem os de tela
 
 - [x] Integridade dos dados e testes
 - [x] Login, perfis e proteção de dados pessoais
-- [ ] Profissionais, conflito de horário e status como ações
+- [x] Profissionais, conflito de horário e status como ações
 - [ ] API v1 com token
 - [ ] Agenda do dia, com filtros e paginação
 - [ ] Publicação

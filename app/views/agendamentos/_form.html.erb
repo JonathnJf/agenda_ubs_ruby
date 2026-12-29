@@ -17,8 +17,8 @@
   </div>
 
   <div>
-    <%= form.label :unidade_id, style: "display: block" %>
-    <%= form.collection_select :unidade_id, Unidade.order(:nome), :id, :nome, prompt: "Selecione a unidade" %>
+    <%= form.label :profissional_id, style: "display: block" %>
+    <%= form.collection_select :profissional_id, Profissional.includes(:unidade).order(:nome), :id, :descricao, prompt: "Selecione o profissional" %>
   </div>
 
   <div>
@@ -27,13 +27,8 @@
   </div>
 
   <div>
-    <%= form.label :especialidade, style: "display: block" %>
-    <%= form.text_field :especialidade %>
-  </div>
-
-  <div>
-    <%= form.label :status, style: "display: block" %>
-    <%= form.select :status, Agendamento::STATUS %>
+    <%= form.label :duracao_minutos, style: "display: block" %>
+    <%= form.number_field :duracao_minutos, in: Agendamento::DURACAO_EM_MINUTOS %>
   </div>
 
   <div>

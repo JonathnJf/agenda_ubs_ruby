@@ -24,6 +24,21 @@ pacientes = [
   end
 end
 
+# Um profissional por especialidade em cada unidade. Os registros também são fictícios.
+profissionais = [
+  [ "Gabriela Exemplo", "Clínica geral", 0 ],
+  [ "Heitor Exemplo", "Odontologia", 0 ],
+  [ "Isabela Exemplo", "Ginecologia", 0 ],
+  [ "João Exemplo", "Clínica geral", 1 ],
+  [ "Karina Exemplo", "Odontologia", 1 ],
+  [ "Lucas Exemplo", "Pediatria", 2 ],
+  [ "Marina Exemplo", "Enfermagem", 2 ]
+].map.with_index(1) do |(nome, especialidade, unidade), numero|
+  Profissional.find_or_create_by!(registro: "DEMO #{numero.to_s.rjust(6, "0")}") do |profissional|
+    profissional.assign_attributes(nome: nome, especialidade: especialidade, unidade: unidades[unidade])
+  end
+end
+
 dia_anterior = Date.current.prev_weekday
 proximo_dia = Date.current.next_weekday
 
@@ -38,9 +53,10 @@ proximo_dia = Date.current.next_weekday
   [ 5, "Enfermagem", proximo_dia, "15:30", "agendado" ]
 ].each do |indice, especialidade, dia, hora, status|
   paciente = pacientes[indice]
+  profissional = profissionais.find { |p| p.unidade == paciente.unidade && p.especialidade == especialidade }
 
   Agendamento.find_or_create_by!(paciente: paciente, especialidade: especialidade) do |agendamento|
-    agendamento.assign_attributes(unidade: paciente.unidade, status: status,
+    agendamento.assign_attributes(profissional: profissional, status: status,
                                   data_hora: Time.zone.parse("#{dia} #{hora}"))
   end
 end

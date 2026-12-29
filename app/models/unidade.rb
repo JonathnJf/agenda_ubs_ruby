@@ -1,5 +1,6 @@
 class Unidade < ApplicationRecord
   has_many :pacientes, dependent: :restrict_with_error
+  has_many :profissionais, dependent: :restrict_with_error
   has_many :agendamentos, dependent: :restrict_with_error
 
   validates :nome, presence: true
