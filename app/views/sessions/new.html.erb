@@ -1,0 +1,21 @@
+<% content_for :title, "Entrar" %>
+
+<h1>Entrar</h1>
+
+<%= tag.div(flash[:alert], style: "color: red") if flash[:alert] %>
+
+<%= form_with url: session_path do |form| %>
+  <div>
+    <%= form.label :email_address, "E-mail", style: "display: block" %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username" %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Senha", style: "display: block" %>
+    <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+  </div>
+
+  <div>
+    <%= form.submit "Entrar" %>
+  </div>
+<% end %>

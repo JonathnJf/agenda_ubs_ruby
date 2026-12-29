@@ -2,6 +2,7 @@ require "test_helper"
 
 class PacientesControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in_as users(:one)
     @paciente = pacientes(:one)
   end
 

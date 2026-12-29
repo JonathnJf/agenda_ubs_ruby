@@ -4,6 +4,8 @@ class DadosPessoaisNoLogTest < ActionDispatch::IntegrationTest
   DADOS = { nome: "Maria Sigilosa", cns: "100000000000009", data_nascimento: "1991-02-03", telefone: "11988887777" }.freeze
 
   test "cadastro de paciente não grava dados pessoais no log" do
+    sign_in_as users(:one)
+
     log = capturar_log do
       assert_difference("Paciente.count") do
         post pacientes_url, params: { paciente: { **DADOS, unidade_id: unidades(:one).id } }

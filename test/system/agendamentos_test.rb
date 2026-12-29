@@ -1,8 +1,15 @@
 require "application_system_test_case"
 
 class AgendamentosTest < ApplicationSystemTestCase
-  test "marca um agendamento a partir da página inicial" do
+  setup do
     visit root_url
+    fill_in "E-mail", with: users(:one).email_address
+    fill_in "Senha", with: "password"
+    click_on "Entrar"
+    assert_button "Sair"
+  end
+
+  test "marca um agendamento a partir da página inicial" do
     assert_selector "h1", text: "Agendamentos"
 
     click_on "Novo agendamento"
