@@ -1,0 +1,37 @@
+<%= form_with(model: profissional) do |form| %>
+  <% if profissional.errors.any? %>
+    <div style="color: red">
+      <h2>Não foi possível salvar o profissional: <%= pluralize(profissional.errors.count, "erro", plural: "erros") %></h2>
+
+      <ul>
+        <% profissional.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nome, style: "display: block" %>
+    <%= form.text_field :nome %>
+  </div>
+
+  <div>
+    <%= form.label :registro, style: "display: block" %>
+    <%= form.text_field :registro, placeholder: "CRM-SP 123456" %>
+  </div>
+
+  <div>
+    <%= form.label :especialidade, style: "display: block" %>
+    <%= form.text_field :especialidade %>
+  </div>
+
+  <div>
+    <%= form.label :unidade_id, style: "display: block" %>
+    <%= form.collection_select :unidade_id, Unidade.order(:nome), :id, :nome, prompt: "Selecione a unidade" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

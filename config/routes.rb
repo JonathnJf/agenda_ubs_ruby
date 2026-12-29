@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resource :session, only: %i[ new create destroy ]
   resources :agendamentos
   resources :pacientes
+  resources :profissionais
   resources :unidades
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

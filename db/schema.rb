@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_150000) do
   create_table "agendamentos", force: :cascade do |t|
     t.integer "paciente_id", null: false
     t.integer "unidade_id", null: false
@@ -34,6 +34,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
     t.datetime "updated_at", null: false
     t.index ["cns"], name: "index_pacientes_on_cns", unique: true
     t.index ["unidade_id"], name: "index_pacientes_on_unidade_id"
+  end
+
+  create_table "profissionais", force: :cascade do |t|
+    t.string "nome", null: false
+    t.string "registro", null: false
+    t.string "especialidade", null: false
+    t.integer "unidade_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["registro"], name: "index_profissionais_on_registro", unique: true
+    t.index ["unidade_id"], name: "index_profissionais_on_unidade_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -67,5 +78,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_013536) do
   add_foreign_key "agendamentos", "pacientes"
   add_foreign_key "agendamentos", "unidades"
   add_foreign_key "pacientes", "unidades"
+  add_foreign_key "profissionais", "unidades"
   add_foreign_key "sessions", "users"
 end

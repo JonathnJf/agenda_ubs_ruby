@@ -14,3 +14,8 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+# Sem esta regra, o singular de "profissionais" viraria "profissionai".
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  inflect.irregular "profissional", "profissionais"
+end

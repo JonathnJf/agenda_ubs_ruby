@@ -1,0 +1,15 @@
+<p style="color: green"><%= notice %></p>
+<p style="color: red"><%= alert %></p>
+
+<%= render @profissional %>
+
+<div>
+  <% if administracao? %>
+    <%= link_to "Editar profissional", edit_profissional_path(@profissional) %> |
+  <% end %>
+  <%= link_to "Voltar para profissionais", profissionais_path %>
+
+  <% if administracao? %>
+    <%= button_to "Excluir profissional", @profissional, method: :delete %>
+  <% end %>
+</div>
