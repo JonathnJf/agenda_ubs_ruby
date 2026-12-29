@@ -1,4 +1,5 @@
 class PacientesController < ApplicationController
+  exige_administracao only: :destroy
   before_action :set_paciente, only: %i[ show edit update destroy ]
 
   # GET /pacientes or /pacientes.json

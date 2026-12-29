@@ -6,3 +6,6 @@
 Rails.application.config.filter_parameters += [
   :passw, :email, :secret, :token, :_key, :crypt, :salt, :certificate, :otp, :ssn, :cvv, :cvc
 ]
+
+# Dados pessoais dos pacientes (LGPD). O filtro também vale para o SQL no log e para o inspect dos models.
+Rails.application.config.filter_parameters += [ :nome, :cns, :telefone, :data_nascimento ]

@@ -4,8 +4,12 @@
 <%= render @unidade %>
 
 <div>
-  <%= link_to "Editar unidade", edit_unidade_path(@unidade) %> |
+  <% if administracao? %>
+    <%= link_to "Editar unidade", edit_unidade_path(@unidade) %> |
+  <% end %>
   <%= link_to "Voltar para unidades", unidades_path %>
 
-  <%= button_to "Excluir unidade", @unidade, method: :delete %>
+  <% if administracao? %>
+    <%= button_to "Excluir unidade", @unidade, method: :delete %>
+  <% end %>
 </div>

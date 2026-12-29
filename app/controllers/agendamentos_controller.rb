@@ -1,4 +1,5 @@
 class AgendamentosController < ApplicationController
+  exige_administracao only: :destroy
   before_action :set_agendamento, only: %i[ show edit update destroy ]
 
   # GET /agendamentos or /agendamentos.json

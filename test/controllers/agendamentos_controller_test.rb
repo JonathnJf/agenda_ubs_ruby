@@ -2,6 +2,7 @@ require "test_helper"
 
 class AgendamentosControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in_as users(:recepcao)
     @agendamento = agendamentos(:one)
   end
 
@@ -42,6 +43,7 @@ class AgendamentosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy agendamento" do
+    sign_in_as users(:administracao)
     assert_difference("Agendamento.count", -1) do
       delete agendamento_url(@agendamento)
     end

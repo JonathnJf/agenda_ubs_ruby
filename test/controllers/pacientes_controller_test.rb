@@ -2,6 +2,7 @@ require "test_helper"
 
 class PacientesControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in_as users(:recepcao)
     @paciente = pacientes(:one)
   end
 
@@ -39,6 +40,7 @@ class PacientesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy paciente" do
+    sign_in_as users(:administracao)
     paciente = Paciente.create!(nome: "Sem agenda", cns: "100000000000004", data_nascimento: "2000-01-01", unidade: unidades(:one))
 
     assert_difference("Paciente.count", -1) do
@@ -49,6 +51,7 @@ class PacientesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not destroy paciente with agendamentos" do
+    sign_in_as users(:administracao)
     assert_no_difference("Paciente.count") do
       delete paciente_url(@paciente)
     end
